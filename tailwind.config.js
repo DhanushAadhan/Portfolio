@@ -1,45 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,jsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      colors: {
-        // dark theme colors
-        dark: {
-          900: "#0a0a0a",
-          800: "#111111",
-          700: "#1a1a1a",
-          600: "#222222",
-          500: "#2a2a2a",
-        },
-        // accent color — electric blue for dark theme
-        accent: {
-          400: "#60a5fa",
-          500: "#3b82f6",
-          600: "#2563eb",
-        }
-      },
       fontFamily: {
         sans: ["Inter", "sans-serif"],
+        display: ["Space Grotesk", "sans-serif"],
       },
-      // custom animation for typing effect
       animation: {
-        "fade-in": "fadeIn 0.6s ease-in-out",
-        "slide-up": "slideUp 0.6s ease-in-out",
+        "pulse-slow": "pulse 4s cubic-bezier(0.4,0,0.6,1) infinite",
+        "float": "float 6s ease-in-out infinite",
+        "shimmer": "shimmer 2s linear infinite",
       },
       keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
+        float: {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-8px)" },
         },
-        slideUp: {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-      },
+        shimmer: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        }
+      }
     },
   },
   plugins: [],

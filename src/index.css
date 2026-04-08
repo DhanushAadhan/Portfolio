@@ -1,57 +1,76 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply font-sans antialiased bg-dark-900 text-white;
-    /* dark background and white text for entire app */
-  }
-
-  /* smooth scrolling for navbar anchor links */
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* custom scrollbar for dark theme */
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #111111;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #3b82f6;
-    border-radius: 3px;
-  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #030712; color: #fff; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: #030712; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #6366f1, #3b82f6); border-radius: 2px; }
 }
 
 @layer components {
+  .section-padding { @apply py-28 px-6; }
 
-  /* section padding used on every section */
-  .section-padding {
-    @apply py-24 px-6;
-  }
-
-  /* gradient text — makes text have blue gradient */
   .gradient-text {
-    @apply bg-gradient-to-r from-accent-400 to-blue-300 bg-clip-text text-transparent;
+    background: linear-gradient(135deg, #818cf8 0%, #60a5fa 50%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
-  /* card style for dark theme */
-  .dark-card {
-    @apply bg-dark-700 border border-dark-500 rounded-2xl p-6 hover:border-accent-500 transition-all duration-300;
+  .gradient-text-2 {
+    background: linear-gradient(135deg, #f472b6 0%, #a78bfa 50%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
-  /* primary button */
   .btn-primary {
-    @apply bg-accent-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-accent-600 transition-all duration-200 inline-flex items-center gap-2;
+    background: linear-gradient(135deg, #6366f1, #3b82f6);
+    @apply text-white px-8 py-3.5 rounded-xl font-bold inline-flex items-center gap-2 hover:opacity-90 transition-all duration-200 text-sm;
+    box-shadow: 0 0 20px rgba(99,102,241,0.3);
   }
 
-  /* outlined button */
   .btn-outline {
-    @apply border border-accent-500 text-accent-400 px-6 py-3 rounded-xl font-semibold hover:bg-accent-500 hover:text-white transition-all duration-200 inline-flex items-center gap-2;
+    @apply border border-gray-700 text-gray-300 px-8 py-3.5 rounded-xl font-bold inline-flex items-center gap-2 hover:border-indigo-500 hover:text-white transition-all duration-200 text-sm;
+  }
+
+  .glass-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    @apply rounded-2xl p-6 backdrop-blur-sm;
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(99,102,241,0.3);
+    box-shadow: 0 0 30px rgba(99,102,241,0.08);
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-4;
+    color: #818cf8;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: linear-gradient(to right, #6366f1, transparent);
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: linear-gradient(to left, #6366f1, transparent);
   }
 }

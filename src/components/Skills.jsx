@@ -1,37 +1,43 @@
 import { skills } from "../data/portfolioData"
 
-const categories = ["Frontend", "Styling", "Tools", "Other"]
+const categories = ["Frontend", "Styling", "Backend", "Tools"]
 
 function Skills() {
   return (
-    <section id="skills" className="section-padding bg-dark-900">
+    <section id="skills" className="section-padding" style={{background: "#050b18"}}>
       <div className="max-w-7xl mx-auto">
 
-        <div className="text-center mb-16">
-          <span className="text-accent-400 font-semibold text-sm uppercase tracking-wider">Skills</span>
-          <h2 className="text-4xl font-bold text-white mt-3">Technologies I Work With</h2>
-          <p className="text-gray-500 mt-4 max-w-xl mx-auto">Here are the technologies and tools I use to build modern web applications.</p>
+        <div className="text-center mb-20">
+          <div className="section-label">Skills</div>
+          <h2 className="text-4xl md:text-5xl font-black text-white" style={{fontFamily: "'Space Grotesk', sans-serif"}}>
+            Tech <span className="gradient-text">Stack</span>
+          </h2>
+          <p className="text-gray-500 mt-4 max-w-lg mx-auto text-sm">
+            Technologies I use to build fast, scalable and responsive web applications.
+          </p>
         </div>
 
         <div className="space-y-12">
           {categories.map((category) => (
             <div key={category}>
               <div className="flex items-center gap-4 mb-6">
-                <h3 className="text-accent-400 font-bold text-sm uppercase tracking-wider">{category}</h3>
-                <div className="flex-1 h-px bg-dark-600"></div>
+                <span className="text-xs font-black uppercase tracking-widest" style={{color: "#818cf8"}}>{category}</span>
+                <div className="flex-1 h-px" style={{background: "linear-gradient(to right, rgba(99,102,241,0.3), transparent)"}}></div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {skills.filter((skill) => skill.category === category).map((skill, i) => (
-                  <div key={i} className="dark-card">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <span className="text-2xl">{skill.icon}</span>
-                        <span className="text-white font-semibold">{skill.name}</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                {skills.filter((s) => s.category === category).map((skill, i) => (
+                  <div key={i} className="glass-card group cursor-default">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style={{background: "rgba(99,102,241,0.08)", border: "1px solid rgba(99,102,241,0.1)"}}>
+                        {skill.icon}
                       </div>
-                      <span className="text-accent-400 font-bold text-sm">{skill.level}%</span>
+                      <div className="flex-1">
+                        <div className="text-white font-semibold text-sm">{skill.name}</div>
+                        <div className="text-indigo-400 text-xs font-bold">{skill.level}%</div>
+                      </div>
                     </div>
-                    <div className="w-full bg-dark-600 rounded-full h-2">
-                      <div className="bg-gradient-to-r from-accent-500 to-blue-400 h-2 rounded-full" style={{ width: skill.level + "%" }}></div>
+                    <div className="w-full rounded-full h-1" style={{background: "rgba(255,255,255,0.05)"}}>
+                      <div className="h-1 rounded-full" style={{width: skill.level + "%", background: "linear-gradient(to right, #6366f1, #3b82f6, #06b6d4)", boxShadow: "0 0 8px rgba(99,102,241,0.5)"}}></div>
                     </div>
                   </div>
                 ))}
@@ -45,4 +51,4 @@ function Skills() {
   )
 }
 
-export default Skills
+export default Skills;

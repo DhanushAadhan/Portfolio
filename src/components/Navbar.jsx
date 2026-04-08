@@ -1,58 +1,60 @@
 import { useState, useEffect } from "react"
 import { personalInfo } from "../data/portfolioData"
 
+const navLinks = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
+]
+
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState("home")
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
+      setScrolled(window.scrollY > 20)
     }
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const navLinks = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
-    { label: "Education", href: "#education" },
-    { label: "Contact", href: "#contact" },
-  ]
-
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-dark-800/95 backdrop-blur-md border-b border-dark-600 shadow-lg" : "bg-transparent"}`}>
+    <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style={{background: scrolled ? "rgba(3,7,18,0.9)" : "transparent", backdropFilter: scrolled ? "blur(20px)" : "none", borderBottom: scrolled ? "1px solid rgba(255,255,255,0.05)" : "none"}}>
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-16">
 
-          <a href="#home" className="flex items-center gap-2">
-            <div className="bg-accent-500 text-white w-9 h-9 rounded-lg flex items-center justify-center font-bold text-sm">
+          <a href="#home" className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs text-white" style={{background: "linear-gradient(135deg, #6366f1, #3b82f6)", boxShadow: "0 0 20px rgba(99,102,241,0.4)"}}>
               DA
             </div>
-            <span className="font-bold text-lg text-white">
-              {personalInfo.name.split(" ")[0]}
-            </span>
+            <span className="font-bold text-white">{personalInfo.name.split(" ")[0]}</span>
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
-              <a key={link.label} href={link.href} className="text-gray-400 hover:text-accent-400 transition-colors duration-200 text-sm font-medium">
+              <a key={link.label} href={link.href} className="text-gray-400 hover:text-white px-4 py-2 rounded-lg hover:bg-white/5 transition-all duration-200 text-sm font-medium">
                 {link.label}
               </a>
             ))}
           </div>
 
-          <div className="hidden md:flex items-center gap-4">
-            <a href={`mailto:${personalInfo.email}`} className="btn-primary text-sm py-2">
-              Hire Me
+          <div className="hidden md:flex items-center gap-3">
+            <a href={personalInfo.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-white text-sm font-medium transition-colors duration-200">
+              GitHub
+            </a>
+            <a href={`mailto:${personalInfo.email}`} className="btn-primary py-2 px-5">
+              Hire Me ✨
             </a>
           </div>
 
-          <button className="md:hidden text-gray-400 hover:text-white" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button className="md:hidden text-gray-400 hover:text-white p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? (
-              <span className="text-xl font-bold">X</span>
+              <span className="text-xl">✕</span>
             ) : (
               <div className="flex flex-col gap-1.5">
                 <div className="w-5 h-0.5 bg-gray-400"></div>
@@ -66,20 +68,19 @@ function Navbar() {
       </div>
 
       {isMenuOpen && (
-        <div className="md:hidden bg-dark-800 border-t border-dark-600 px-6 py-6">
-          <div className="flex flex-col gap-5">
+        <div className="md:hidden px-6 py-6" style={{background: "rgba(3,7,18,0.95)", borderTop: "1px solid rgba(255,255,255,0.05)"}}>
+          <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
-              <a key={link.label} href={link.href} onClick={() => setIsMenuOpen(false)} className="text-gray-400 hover:text-accent-400 font-medium transition-colors duration-200">
+              <a key={link.label} href={link.href} onClick={() => setIsMenuOpen(false)} className="text-gray-400 hover:text-white font-medium transition-colors duration-200 py-1">
                 {link.label}
               </a>
             ))}
-            <a href={`mailto:${personalInfo.email}`} className="btn-primary w-full justify-center mt-2">
-              Hire Me
+            <a href={`mailto:${personalInfo.email}`} className="btn-primary justify-center mt-2">
+              Hire Me ✨
             </a>
           </div>
         </div>
       )}
-
     </nav>
   )
 }
